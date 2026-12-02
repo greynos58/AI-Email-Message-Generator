@@ -73,10 +73,38 @@ class DetectedSettings(BaseModel):
     explanation: str
 
 
+MISSING_API_KEY_MESSAGE = (
+    "Gemini API key is missing. Add `GEMINI_API_KEY` to your local `.env` file "
+    "or configure it in Streamlit Cloud Secrets, then restart or rerun the app."
+)
+
+
+def get_config_value(key: str, default: str = "") -> str:
+    """
+    Read a setting from environment variables (.env or OS) first,
+    then fall back to Streamlit Secrets (st.secrets), and finally to default.
+    """
+    env_value = os.getenv(key, "").strip()
+    if env_value:
+        return env_value
+
+    try:
+        secret_value = st.secrets.get(key, "")
+        if secret_value is not None:
+            secret_str = str(secret_value).strip()
+            if secret_str:
+                return secret_str
+    except Exception:
+        # Missing or inaccessible Streamlit secrets (normal locally) must not crash.
+        pass
+
+    return default
+
+
 def get_gemini_config() -> tuple[str, str]:
-    """Read Google Gemini configuration from environment variables safely."""
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    model_name = os.getenv("GEMINI_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
+    """Read Google Gemini configuration from env variables or Streamlit secrets safely."""
+    api_key = get_config_value("GEMINI_API_KEY")
+    model_name = get_config_value("GEMINI_MODEL", DEFAULT_MODEL) or DEFAULT_MODEL
     return api_key, model_name
 
 
@@ -96,7 +124,7 @@ def _format_gemini_api_error(exc: errors.APIError) -> str:
     if exc.code in (401, 403) or "api key" in error_text or "api_key_invalid" in error_text:
         return (
             "Invalid Gemini API key or insufficient permissions. "
-            "Please check that your `GEMINI_API_KEY` in `.env` is valid and active."
+            "Please check that your `GEMINI_API_KEY` in `.env` or Streamlit Secrets is valid and active."
         )
     if exc.code == 429 or status == "RESOURCE_EXHAUSTED":
         return (
@@ -106,7 +134,7 @@ def _format_gemini_api_error(exc: errors.APIError) -> str:
     if exc.code == 404:
         return (
             "The selected Gemini model was not found or is unavailable. "
-            "Please check `GEMINI_MODEL` in `.env` (for example, `gemini-3.5-flash-lite`)."
+            "Please check `GEMINI_MODEL` in `.env` or Streamlit Secrets (for example, `gemini-3.5-flash-lite`)."
         )
     return (
         f"Gemini API returned an error (code {exc.code}). "
@@ -210,10 +238,7 @@ def analyze_message_inputs(
     api_key, model_name = get_gemini_config()
 
     if not is_api_key_configured(api_key):
-        return None, (
-            "Gemini API key is missing. Please copy `.env.example` to `.env`, "
-            "add your `GEMINI_API_KEY`, and restart the application."
-        )
+        return None, MISSING_API_KEY_MESSAGE
 
     instructions, user_prompt = build_analysis_prompts(
         purpose=purpose,
@@ -313,10 +338,7 @@ def generate_message(params: dict) -> tuple[str | None, str | None]:
     api_key, model_name = get_gemini_config()
 
     if not is_api_key_configured(api_key):
-        return None, (
-            "Gemini API key is missing. Please copy `.env.example` to `.env`, "
-            "add your `GEMINI_API_KEY`, and restart the application."
-        )
+        return None, MISSING_API_KEY_MESSAGE
 
     instructions, user_prompt = build_prompts(
         generation_type=params["generation_type"],
@@ -707,9 +729,9 @@ def main() -> None:
         st.divider()
         st.caption(f"Model: `{model_name}`")
         if is_api_key_configured(api_key):
-            st.success("API key loaded from environment.", icon="🔒")
+            st.success("API key configured securely.", icon="🔒")
         else:
-            st.warning("API key not configured in `.env`.", icon="⚠️")
+            st.warning("API key not configured (`.env` or Secrets).", icon="⚠️")
 
     # Main two-column responsive layout
     input_col, output_col = st.columns([1, 1.15], gap="large")
