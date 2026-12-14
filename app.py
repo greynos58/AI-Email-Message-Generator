@@ -387,43 +387,51 @@ def render_copy_button(text_to_copy: str) -> None:
             margin: 0;
             padding: 0;
             background: transparent;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }}
         .copy-btn {{
             width: 100%;
-            height: 38px;
-            border: 1px solid rgba(49, 51, 63, 0.2);
-            border-radius: 0.5rem;
-            background-color: #ffffff;
-            color: #31333f;
-            font-size: 0.95rem;
-            font-weight: 500;
+            height: 40px;
+            border: 1px solid #E9E8ED;
+            border-radius: 10px;
+            background-color: #FFFFFF;
+            color: #17233B;
+            font-size: 0.9rem;
+            font-weight: 600;
             cursor: pointer;
-            transition: background-color 0.15s ease, border-color 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.18s ease;
+            box-shadow: 0 1px 2px rgba(23, 35, 59, 0.04);
         }}
         .copy-btn:hover {{
-            border-color: #ff4b4b;
-            color: #ff4b4b;
+            border-color: #7657E8;
+            color: #7657E8;
+            background-color: #FAF8FF;
+            transform: translateY(-1px);
         }}
         .copy-btn.copied {{
-            background-color: #ecfdf5;
-            border-color: #10b981;
-            color: #065f46;
+            background-color: #ECFDF5;
+            border-color: #10B981;
+            color: #047857;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.16);
         }}
     </style>
-    <button id="copyBtn" class="copy-btn" onclick="copyText()">📋 Copy</button>
+    <button id="copyBtn" class="copy-btn" onclick="copyText()">📋 Copy Draft</button>
     <script>
         function copyText() {{
             const text = {safe_text_json};
             const btn = document.getElementById("copyBtn");
 
             function showSuccess() {{
-                btn.textContent = "✅ Copied!";
+                btn.textContent = "✓ Copied to clipboard!";
                 btn.classList.add("copied");
                 setTimeout(() => {{
-                    btn.textContent = "📋 Copy";
+                    btn.textContent = "📋 Copy Draft";
                     btn.classList.remove("copied");
-                }}, 2000);
+                }}, 2200);
             }}
 
             if (navigator.clipboard && window.isSecureContext) {{
@@ -450,7 +458,7 @@ def render_copy_button(text_to_copy: str) -> None:
         }}
     </script>
     """
-    components.html(html_code, height=42)
+    components.html(html_code, height=44)
 
 
 def format_output_metadata(generation_type: str, tone: str, length: str) -> str:
@@ -576,22 +584,722 @@ def apply_pending_widget_sync() -> None:
 
 
 def apply_custom_styles() -> None:
-    """Apply clean, minimal CSS to improve spacing and visual clarity."""
+    """Apply premium SaaS typography, warm ivory palette, cards, and pill controls."""
     st.markdown(
         """
         <style>
-            .block-container {
-                padding-top: 2rem;
-                padding-bottom: 2rem;
-                max-width: 1180px;
+            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+            :root {
+                --bg-ivory: #F8F7F4;
+                --navy: #17233B;
+                --violet: #7657E8;
+                --violet-dark: #5F3FD9;
+                --lavender: #EEE9FF;
+                --card-white: #FFFFFF;
+                --text-main: #202124;
+                --text-muted: #777B87;
+                --border-light: #E9E8ED;
             }
-            .app-subtitle {
-                color: #5f6672;
-                font-size: 1.08rem;
-                margin-top: -0.5rem;
-                margin-bottom: 1.5rem;
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            /* Remove default Streamlit clutter */
+            #MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"],
+            [data-testid="stStatusWidget"], header[data-testid="stHeader"],
+            [data-testid="stSidebarCollapsedControl"], section[data-testid="stSidebar"] {
+                display: none !important;
+            }
+
+            .stApp, [data-testid="stAppViewContainer"] {
+                background-color: #F8F7F4 !important;
+                color: #202124 !important;
+                font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+            }
+
+            .block-container {
+                padding-top: 1.15rem !important;
+                padding-bottom: 2.5rem !important;
+                padding-left: 2rem !important;
+                padding-right: 2rem !important;
+                max-width: 1220px !important;
+            }
+
+            /* Navigation Bar */
+            .saas-nav {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0.75rem 1.25rem;
+                background: rgba(255, 255, 255, 0.88);
+                backdrop-filter: blur(10px);
+                border: 1px solid #E9E8ED;
+                border-radius: 14px;
+                box-shadow: 0 2px 12px rgba(23, 35, 59, 0.04);
+                margin-bottom: 1.75rem;
+            }
+            .saas-brand {
+                display: flex;
+                align-items: center;
+                gap: 0.68rem;
+                text-decoration: none;
+            }
+            .saas-logo {
+                width: 34px;
+                height: 34px;
+                border-radius: 10px;
+                background: linear-gradient(135deg, #17233B 0%, #7657E8 100%);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 4px 10px rgba(118, 87, 232, 0.22);
+                flex-shrink: 0;
+            }
+            .saas-brand-text {
+                font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+                font-size: 1.02rem;
+                font-weight: 700;
+                color: #17233B;
+                letter-spacing: -0.02em;
+            }
+            .saas-nav-right {
+                display: flex;
+                align-items: center;
+                gap: 0.9rem;
+            }
+            .saas-nav-link {
+                font-size: 0.875rem;
+                font-weight: 500;
+                color: #777B87;
+                text-decoration: none;
+                transition: color 0.15s ease;
+            }
+            .saas-nav-link:hover {
+                color: #17233B;
+            }
+            .status-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 0.32rem 0.72rem;
+                border-radius: 9999px;
+                font-size: 0.78rem;
+                font-weight: 600;
+                border: 1px solid #E9E8ED;
+                background: #FFFFFF;
+                color: #202124;
+            }
+            .status-dot-ok {
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: #10B981;
+                display: inline-block;
+            }
+            .status-dot-warn {
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: #F59E0B;
+                display: inline-block;
+            }
+
+            /* Hero Section */
+            .saas-hero {
+                display: grid;
+                grid-template-columns: 1.15fr 0.85fr;
+                gap: 2.5rem;
+                align-items: center;
+                padding: 1.5rem 0.5rem 2.25rem 0.5rem;
+            }
+            .hero-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.45rem;
+                padding: 0.35rem 0.85rem;
+                border-radius: 9999px;
+                background-color: #EEE9FF;
+                color: #6342D8;
+                font-size: 0.76rem;
+                font-weight: 700;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+                margin-bottom: 1.05rem;
+            }
+            .hero-title {
+                font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+                font-size: clamp(2.15rem, 4.1vw, 3.3rem);
+                font-weight: 800;
+                line-height: 1.1;
+                letter-spacing: -0.035em;
+                color: #17233B;
+                margin: 0 0 1rem 0;
+            }
+            .hero-title-accent {
+                color: #7657E8;
+            }
+            .hero-subtitle {
+                font-size: 1.1rem;
+                line-height: 1.6;
+                color: #777B87;
+                max-width: 540px;
+                margin: 0 0 1.65rem 0;
+            }
+            .hero-actions {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            .hero-cta {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.82rem 1.55rem;
+                background: linear-gradient(135deg, #7657E8 0%, #6342D8 100%);
+                color: #FFFFFF !important;
+                font-size: 0.96rem;
+                font-weight: 600;
+                border-radius: 12px;
+                text-decoration: none !important;
+                box-shadow: 0 8px 20px rgba(118, 87, 232, 0.28);
+                transition: transform 0.18s ease, box-shadow 0.18s ease;
+            }
+            .hero-cta:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 24px rgba(118, 87, 232, 0.36);
+            }
+            .hero-meta-note {
+                font-size: 0.84rem;
+                color: #777B87;
+                font-weight: 500;
+            }
+
+            /* Hero Visual Preview Card */
+            .hero-visual {
+                position: relative;
+                background: #FFFFFF;
+                border: 1px solid #E9E8ED;
+                border-radius: 18px;
+                padding: 1.25rem 1.35rem;
+                box-shadow: 0 16px 40px rgba(23, 35, 59, 0.07);
+            }
+            .hero-visual-top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding-bottom: 0.85rem;
+                border-bottom: 1px solid #E9E8ED;
+                margin-bottom: 0.9rem;
+            }
+            .hero-dots {
+                display: flex;
+                gap: 6px;
+            }
+            .hero-dots span {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                background: #E9E8ED;
+                display: inline-block;
+            }
+            .hero-chip-row {
+                display: flex;
+                gap: 6px;
+                flex-wrap: wrap;
+            }
+            .hero-chip {
+                font-size: 0.72rem;
+                font-weight: 600;
+                padding: 0.22rem 0.6rem;
+                border-radius: 9999px;
+                background: #EEE9FF;
+                color: #6342D8;
+            }
+            .hero-chip-neutral {
+                background: #F8F7F4;
+                color: #17233B;
+                border: 1px solid #E9E8ED;
+            }
+            .hero-preview-subject {
+                font-size: 0.85rem;
+                font-weight: 600;
+                color: #17233B;
+                margin-bottom: 0.55rem;
+            }
+            .hero-preview-body {
+                font-size: 0.83rem;
+                line-height: 1.55;
+                color: #777B87;
+                margin: 0;
+            }
+            .hero-preview-footer {
+                margin-top: 0.95rem;
+                padding-top: 0.75rem;
+                border-top: 1px dashed #E9E8ED;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 0.75rem;
+                color: #777B87;
+            }
+
+            /* Workspace Cards */
+            .st-key-input_card, .st-key-output_card {
+                background-color: #FFFFFF !important;
+                border: 1px solid #E9E8ED !important;
+                border-radius: 18px !important;
+                padding: 1.45rem 1.55rem !important;
+                box-shadow: 0 8px 28px rgba(23, 35, 59, 0.05) !important;
+            }
+
+            .panel-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.5rem;
+                margin-bottom: 0.35rem;
+            }
+            .panel-title {
+                font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+                font-size: 1.18rem;
+                font-weight: 700;
+                color: #17233B;
+                margin: 0;
+                letter-spacing: -0.015em;
+            }
+            .panel-kicker {
+                font-size: 0.76rem;
+                font-weight: 600;
+                color: #7657E8;
+                background: #EEE9FF;
+                padding: 0.22rem 0.62rem;
+                border-radius: 9999px;
+            }
+            .panel-desc {
+                font-size: 0.86rem;
+                color: #777B87;
+                margin: 0 0 0.85rem 0;
+            }
+
+            /* Field Labels */
+            .stTextInput label, .stTextArea label, .stSelectbox label, .stRadio label {
+                font-size: 0.84rem !important;
+                font-weight: 600 !important;
+                color: #17233B !important;
+            }
+
+            /* Text Inputs, TextAreas & Selectboxes */
+            .stTextInput input, .stTextArea textarea {
+                background-color: #FCFBF9 !important;
+                border: 1px solid #E9E8ED !important;
+                border-radius: 10px !important;
+                color: #202124 !important;
+                font-size: 0.92rem !important;
+                transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease !important;
+            }
+            .stTextInput input:focus, .stTextArea textarea:focus {
+                background-color: #FFFFFF !important;
+                border-color: #7657E8 !important;
+                box-shadow: 0 0 0 3px rgba(118, 87, 232, 0.14) !important;
+            }
+            .stSelectbox [data-baseweb="select"] > div {
+                background-color: #FCFBF9 !important;
+                border: 1px solid #E9E8ED !important;
+                border-radius: 10px !important;
+                color: #202124 !important;
+            }
+            .stSelectbox [data-baseweb="select"] > div:focus-within {
+                border-color: #7657E8 !important;
+                box-shadow: 0 0 0 3px rgba(118, 87, 232, 0.14) !important;
+            }
+
+            /* Output Writing Canvas */
+            .st-key-output_editor textarea {
+                background-color: #FCFBF9 !important;
+                border: 1px solid #E9E8ED !important;
+                border-radius: 12px !important;
+                padding: 1rem 1.1rem !important;
+                font-size: 0.95rem !important;
+                line-height: 1.65 !important;
+                color: #202124 !important;
+            }
+            .st-key-output_editor textarea:focus {
+                background-color: #FFFFFF !important;
+            }
+
+            /* Segmented Mode Selector (React Aria + BaseWeb compatible) */
+            .st-key-settings_mode [role="radiogroup"] {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 6px !important;
+                background: #F4F3F0 !important;
+                padding: 4px !important;
+                border-radius: 11px !important;
+                border: 1px solid #E9E8ED !important;
+                width: 100% !important;
+            }
+            .st-key-settings_mode [role="radiogroup"] > div,
+            .st-key-tone [role="radiogroup"] > div,
+            .st-key-length [role="radiogroup"] > div {
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .st-key-settings_mode label[data-testid="stRadioOption"],
+            .st-key-settings_mode label[data-baseweb="radio"] {
+                margin: 0 !important;
+                padding: 0.48rem 0.65rem !important;
+                border-radius: 8px !important;
+                width: 100% !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                transition: all 0.16s ease !important;
+                cursor: pointer !important;
+            }
+            .st-key-settings_mode label[data-testid="stRadioOption"] > div > div:first-child,
+            .st-key-settings_mode label[data-baseweb="radio"] > div:first-child {
+                display: none !important;
+            }
+            .st-key-settings_mode label[data-testid="stRadioOption"] p,
+            .st-key-settings_mode label[data-baseweb="radio"] p,
+            .st-key-tone label[data-testid="stRadioOption"] p,
+            .st-key-tone label[data-baseweb="radio"] p,
+            .st-key-length label[data-testid="stRadioOption"] p,
+            .st-key-length label[data-baseweb="radio"] p {
+                margin: 0 !important;
+                font-size: 0.86rem !important;
+                font-weight: 500 !important;
+                color: #4A4E5A !important;
+                white-space: nowrap !important;
+            }
+            .st-key-settings_mode label[data-testid="stRadioOption"][data-selected="true"],
+            .st-key-settings_mode [data-selected="true"] > label[data-testid="stRadioOption"],
+            .st-key-settings_mode label[data-baseweb="radio"]:has(input:checked) {
+                background: #FFFFFF !important;
+                box-shadow: 0 2px 8px rgba(23, 35, 59, 0.08) !important;
+            }
+            .st-key-settings_mode label[data-testid="stRadioOption"][data-selected="true"] p,
+            .st-key-settings_mode [data-selected="true"] > label[data-testid="stRadioOption"] p,
+            .st-key-settings_mode label[data-baseweb="radio"]:has(input:checked) p {
+                color: #7657E8 !important;
+                font-weight: 600 !important;
+            }
+
+            /* Modern Pill Controls for Tone & Length */
+            .st-key-tone [role="radiogroup"] {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                gap: 8px !important;
+            }
+            .st-key-length [role="radiogroup"] {
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 8px !important;
+                width: 100% !important;
+            }
+            .st-key-tone label[data-testid="stRadioOption"],
+            .st-key-length label[data-testid="stRadioOption"],
+            .st-key-tone label[data-baseweb="radio"],
+            .st-key-length label[data-baseweb="radio"] {
+                margin: 0 !important;
+                padding: 0.44rem 0.92rem !important;
+                border-radius: 9999px !important;
+                border: 1px solid #E9E8ED !important;
+                background: #FFFFFF !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                cursor: pointer !important;
+                transition: all 0.16s ease !important;
+            }
+            .st-key-length label[data-testid="stRadioOption"],
+            .st-key-length label[data-baseweb="radio"] {
+                width: 100% !important;
+            }
+            .st-key-tone label[data-testid="stRadioOption"] > div > div:first-child,
+            .st-key-length label[data-testid="stRadioOption"] > div > div:first-child,
+            .st-key-tone label[data-baseweb="radio"] > div:first-child,
+            .st-key-length label[data-baseweb="radio"] > div:first-child {
+                display: none !important;
+            }
+            .st-key-tone label[data-testid="stRadioOption"]:hover,
+            .st-key-length label[data-testid="stRadioOption"]:hover,
+            .st-key-tone label[data-baseweb="radio"]:hover,
+            .st-key-length label[data-baseweb="radio"]:hover {
+                border-color: #7657E8 !important;
+                background: #FAF8FF !important;
+                transform: translateY(-1px);
+            }
+            .st-key-tone label[data-testid="stRadioOption"][data-selected="true"],
+            .st-key-tone [data-selected="true"] > label[data-testid="stRadioOption"],
+            .st-key-length label[data-testid="stRadioOption"][data-selected="true"],
+            .st-key-length [data-selected="true"] > label[data-testid="stRadioOption"],
+            .st-key-tone label[data-baseweb="radio"]:has(input:checked),
+            .st-key-length label[data-baseweb="radio"]:has(input:checked) {
+                background: #EEE9FF !important;
+                border: 1.5px solid #7657E8 !important;
+                box-shadow: 0 2px 10px rgba(118, 87, 232, 0.16) !important;
+            }
+            .st-key-tone label[data-testid="stRadioOption"][data-selected="true"] p,
+            .st-key-tone [data-selected="true"] > label[data-testid="stRadioOption"] p,
+            .st-key-length label[data-testid="stRadioOption"][data-selected="true"] p,
+            .st-key-length [data-selected="true"] > label[data-testid="stRadioOption"] p,
+            .st-key-tone label[data-baseweb="radio"]:has(input:checked) p,
+            .st-key-length label[data-baseweb="radio"]:has(input:checked) p {
+                color: #5F3FD9 !important;
+                font-weight: 600 !important;
+            }
+
+            /* Buttons */
+            .st-key-generate_btn button {
+                background: linear-gradient(135deg, #7657E8 0%, #6241D8 100%) !important;
+                color: #FFFFFF !important;
+                border: none !important;
+                border-radius: 12px !important;
+                height: 46px !important;
+                font-size: 0.96rem !important;
+                font-weight: 600 !important;
+                box-shadow: 0 6px 18px rgba(118, 87, 232, 0.28) !important;
+                transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+            }
+            .st-key-generate_btn button:hover {
+                transform: translateY(-1px) !important;
+                box-shadow: 0 10px 24px rgba(118, 87, 232, 0.36) !important;
+            }
+            .st-key-analyse_btn button {
+                background: #F6F4FF !important;
+                color: #5F3FD9 !important;
+                border: 1px solid #DCD4FF !important;
+                border-radius: 10px !important;
+                height: 40px !important;
+                font-weight: 600 !important;
+                transition: all 0.16s ease !important;
+            }
+            .st-key-analyse_btn button:hover {
+                background: #EEE9FF !important;
+                border-color: #7657E8 !important;
+            }
+            .st-key-regen_btn button {
+                background: #FFFFFF !important;
+                color: #17233B !important;
+                border: 1px solid #E9E8ED !important;
+                border-radius: 10px !important;
+                height: 40px !important;
+                font-weight: 600 !important;
+                transition: all 0.18s ease !important;
+            }
+            .st-key-regen_btn button:hover {
+                border-color: #7657E8 !important;
+                color: #7657E8 !important;
+                background: #FAF8FF !important;
+                transform: translateY(-1px);
+            }
+
+            /* Metadata & Empty Canvas */
+            .meta-bar {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 6px;
+                margin-bottom: 0.65rem;
+            }
+            .meta-chip {
+                font-size: 0.76rem;
+                font-weight: 600;
+                padding: 0.24rem 0.65rem;
+                border-radius: 9999px;
+                background: #F8F7F4;
+                color: #17233B;
+                border: 1px solid #E9E8ED;
+            }
+            .meta-chip-accent {
+                background: #EEE9FF;
+                color: #5F3FD9;
+                border-color: #DDD4FF;
+            }
+            .ai-reason-box {
+                background: #FAF8FF;
+                border: 1px solid #E3DAFF;
+                border-left: 3px solid #7657E8;
+                border-radius: 10px;
+                padding: 0.65rem 0.85rem;
+                font-size: 0.84rem;
+                color: #202124;
+                line-height: 1.48;
+                margin: 0.45rem 0 0.75rem 0;
+            }
+            .empty-canvas {
+                background: #FCFBF9;
+                border: 1.5px dashed #DFDDE6;
+                border-radius: 14px;
+                padding: 3.1rem 1.5rem;
+                text-align: center;
+                margin-top: 0.6rem;
+            }
+            .empty-canvas-icon {
+                width: 48px;
+                height: 48px;
+                border-radius: 14px;
+                background: #EEE9FF;
+                color: #7657E8;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.35rem;
+                margin-bottom: 0.85rem;
+            }
+            .empty-canvas-title {
+                font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+                font-size: 1.05rem;
+                font-weight: 700;
+                color: #17233B;
+                margin: 0 0 0.35rem 0;
+            }
+            .empty-canvas-sub {
+                font-size: 0.88rem;
+                color: #777B87;
+                max-width: 340px;
+                margin: 0 auto;
+                line-height: 1.5;
+            }
+            .count-bar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-top: 0.5rem;
+                font-size: 0.8rem;
+                color: #777B87;
+            }
+
+            /* Footer */
+            .saas-footer {
+                margin-top: 2.5rem;
+                padding-top: 1.25rem;
+                border-top: 1px solid #E9E8ED;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+                font-size: 0.82rem;
+                color: #777B87;
+            }
+
+            /* Mobile Responsive Adjustments */
+            @media (max-width: 768px) {
+                .block-container {
+                    padding-left: 1rem !important;
+                    padding-right: 1rem !important;
+                    padding-top: 0.75rem !important;
+                }
+                .saas-nav-links {
+                    display: none !important;
+                }
+                .saas-hero {
+                    grid-template-columns: 1fr !important;
+                    gap: 1.5rem !important;
+                    padding: 0.75rem 0 1.5rem 0 !important;
+                }
+                .st-key-input_card, .st-key-output_card {
+                    padding: 1.1rem 1rem !important;
+                }
+                .st-key-settings_mode label[data-testid="stRadioOption"] p,
+                .st-key-settings_mode label[data-baseweb="radio"] p {
+                    font-size: 0.80rem !important;
+                }
+                .st-key-length label[data-testid="stRadioOption"],
+                .st-key-length label[data-baseweb="radio"] {
+                    padding: 0.42rem 0.4rem !important;
+                }
             }
         </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_navbar(api_configured: bool, model_name: str) -> None:
+    """Render clean top SaaS navigation bar with SVG logo and status pill."""
+    dot_cls = "status-dot-ok" if api_configured else "status-dot-warn"
+    status_label = f"Gemini ready · {model_name}" if api_configured else "API key needed"
+    st.markdown(
+        f"""
+        <nav class="saas-nav">
+            <a class="saas-brand" href="#top">
+                <span class="saas-logo">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>
+                        <path d="M5 19h14"/>
+                    </svg>
+                </span>
+                <span class="saas-brand-text">AI Email &amp; Message Generator</span>
+            </a>
+            <div class="saas-nav-right">
+                <a class="saas-nav-link saas-nav-links" href="#generator">Workspace</a>
+                <span class="status-pill"><span class="{dot_cls}"></span>{status_label}</span>
+            </div>
+        </nav>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_hero() -> None:
+    """Render the homepage hero section with headline, CTA, and AI writing preview."""
+    st.markdown(
+        """
+        <section class="saas-hero" id="top">
+            <div>
+                <div class="hero-badge">✦ AI-Powered Writing Assistant</div>
+                <h1 class="hero-title">Words that work.<br/><span class="hero-title-accent">Messages that connect.</span></h1>
+                <p class="hero-subtitle">
+                    Create thoughtful emails and messages in seconds with the power of AI.
+                    Auto-detect the right format, tone, and length—then refine and copy in one click.
+                </p>
+                <div class="hero-actions">
+                    <a class="hero-cta" href="#generator">Start Writing →</a>
+                    <span class="hero-meta-note">6 formats · 5 tones · Auto Detect or Manual</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-visual-top">
+                    <div class="hero-dots"><span></span><span></span><span></span></div>
+                    <div class="hero-chip-row">
+                        <span class="hero-chip">Auto Detect (AI)</span>
+                        <span class="hero-chip hero-chip-neutral">Professional Email</span>
+                        <span class="hero-chip hero-chip-neutral">Medium</span>
+                    </div>
+                </div>
+                <div class="hero-preview-subject">Subject: Follow-up on Project Milestone &amp; Next Steps</div>
+                <p class="hero-preview-body">
+                    Hi Dr. Sharma,<br/><br/>
+                    I hope you are doing well. I wanted to share a brief update that 80% of the
+                    implementation is complete and ready for review ahead of Friday's deadline.
+                </p>
+                <div class="hero-preview-footer">
+                    <span>✦ Drafted cleanly with Gemini</span>
+                    <span>Copy · Edit · Regenerate</span>
+                </div>
+            </div>
+        </section>
+        <div id="generator"></div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_footer(api_configured: bool, model_name: str) -> None:
+    """Render a minimal, clean SaaS footer."""
+    status_text = "API key configured securely" if api_configured else "API key not configured (.env or Streamlit Secrets)"
+    st.markdown(
+        f"""
+        <div class="saas-footer">
+            <span><strong>AI Email &amp; Message Generator</strong> · Write better messages in seconds with AI.</span>
+            <span>Powered by Google Gemini (<code>{model_name}</code>) · {status_text}</span>
+        </div>
         """,
         unsafe_allow_html=True,
     )
@@ -603,323 +1311,351 @@ def main() -> None:
         page_title="AI Email & Message Generator",
         page_icon="✉️",
         layout="wide",
+        initial_sidebar_state="collapsed",
     )
 
     init_session_state()
     apply_pending_widget_sync()
     apply_custom_styles()
 
-    # Header section
-    st.title("✉️ AI Email & Message Generator")
-    st.markdown(
-        '<p class="app-subtitle">Write better messages in seconds with AI.</p>',
-        unsafe_allow_html=True,
-    )
+    api_key, model_name = get_gemini_config()
+    api_configured = is_api_key_configured(api_key)
 
-    # Compute input signature from session state so the sidebar can detect input changes.
-    sidebar_signature = build_input_signature(
+    # Top navigation bar and hero section
+    render_navbar(api_configured, model_name)
+    render_hero()
+
+    # Compute input signature from session state to detect input edits without keystroke API calls.
+    current_state_signature = build_input_signature(
         purpose=st.session_state.get("purpose_input", ""),
         recipient=st.session_state.get("recipient_input", ""),
         subject=st.session_state.get("subject_input", ""),
         important_points=st.session_state.get("important_points_input", ""),
     )
 
-    # Sidebar controls for operating mode, message style, and configuration status
-    with st.sidebar:
-        st.header("⚙️ Message Settings")
-        settings_mode = st.radio(
-            "Mode",
-            options=MODE_OPTIONS,
-            key="settings_mode",
-            help="Auto Detect analyses your message details with AI; Manual Settings gives full manual control.",
-        )
+    # Main two-column responsive SaaS workspace (stacks vertically on mobile)
+    input_col, output_col = st.columns([1.02, 1.08], gap="large")
 
-        # Auto Detect controls run BEFORE the three setting widgets so analysis can update them cleanly.
-        if settings_mode == MODE_AUTO:
-            has_prior_analysis = st.session_state.get("analyzed_signature") is not None
-            inputs_changed = (
-                has_prior_analysis
-                and sidebar_signature != st.session_state.get("analyzed_signature")
-            )
-            analyse_label = (
-                "🔄 Re-analyse Message" if inputs_changed else "🔍 Analyse My Message"
+    # Left Panel: Input & Configuration Card
+    with input_col:
+        with st.container(border=True, key="input_card"):
+            st.markdown(
+                """
+                <div class="panel-header">
+                    <h2 class="panel-title">Compose Message</h2>
+                    <span class="panel-kicker">Step 1 · Inputs</span>
+                </div>
+                <p class="panel-desc">Choose Auto Detect or customise format, tone, and length manually.</p>
+                """,
+                unsafe_allow_html=True,
             )
 
-            if st.button(analyse_label, use_container_width=True):
-                purpose_for_analysis = st.session_state.get("purpose_input", "")
-                if not purpose_for_analysis.strip():
-                    st.session_state["analysis_error"] = (
-                        "Please enter **Purpose / Situation** in Message Details before analysing."
+            settings_mode = st.radio(
+                "Writing Mode",
+                options=MODE_OPTIONS,
+                key="settings_mode",
+                horizontal=True,
+                help="Auto Detect analyses your message details with AI; Manual Settings gives full manual control.",
+            )
+
+            # Auto Detect action runs BEFORE the setting controls so widgets update cleanly on the same run.
+            if settings_mode == MODE_AUTO:
+                has_prior_analysis = st.session_state.get("analyzed_signature") is not None
+                inputs_changed = (
+                    has_prior_analysis
+                    and current_state_signature != st.session_state.get("analyzed_signature")
+                )
+                analyse_label = (
+                    "🔄 Re-analyse Message" if inputs_changed else "🔍 Analyse My Message"
+                )
+
+                if st.button(analyse_label, key="analyse_btn", use_container_width=True):
+                    purpose_for_analysis = st.session_state.get("purpose_input", "")
+                    if not purpose_for_analysis.strip():
+                        st.session_state["analysis_error"] = (
+                            "Please enter **Purpose / Situation** before analysing."
+                        )
+                    else:
+                        with st.spinner("Analysing intent, tone, and length..."):
+                            analysis, err = analyze_message_inputs(
+                                purpose=purpose_for_analysis,
+                                recipient=st.session_state.get("recipient_input", ""),
+                                subject=st.session_state.get("subject_input", ""),
+                                important_points=st.session_state.get("important_points_input", ""),
+                            )
+                        if err:
+                            st.session_state["analysis_error"] = err
+                        elif analysis:
+                            record_analysis_result(
+                                analysis=analysis,
+                                input_signature=current_state_signature,
+                                sync_widgets_immediately=True,
+                            )
+
+                if st.session_state.get("analysis_error"):
+                    st.error(st.session_state["analysis_error"])
+
+            generation_type = st.selectbox(
+                "Message or Email Type",
+                options=GENERATION_TYPES,
+                key="generation_type",
+                help="Choose the format of your email or message.",
+            )
+
+            # Keep Recipient & Subject side-by-side cleanly when Subject is visible
+            if settings_mode == MODE_AUTO or generation_type in EMAIL_TYPES:
+                rec_col, subj_col = st.columns(2, gap="small")
+                with rec_col:
+                    recipient = st.text_input(
+                        "Recipient (optional)",
+                        key="recipient_input",
+                        placeholder="e.g., Prof. Mehta, Alex",
                     )
-                else:
-                    with st.spinner("Analysing your message..."):
-                        analysis, err = analyze_message_inputs(
-                            purpose=purpose_for_analysis,
-                            recipient=st.session_state.get("recipient_input", ""),
-                            subject=st.session_state.get("subject_input", ""),
-                            important_points=st.session_state.get("important_points_input", ""),
-                        )
-                    if err:
-                        st.session_state["analysis_error"] = err
-                    elif analysis:
-                        record_analysis_result(
-                            analysis=analysis,
-                            input_signature=sidebar_signature,
-                            sync_widgets_immediately=True,
-                        )
+                with subj_col:
+                    subject = st.text_input(
+                        "Subject (optional, for emails)",
+                        key="subject_input",
+                        placeholder="e.g., Assignment Extension",
+                    )
+            else:
+                recipient = st.text_input(
+                    "Recipient (optional)",
+                    key="recipient_input",
+                    placeholder="e.g., Prof. Mehta, Hiring Manager, Alex",
+                )
+                subject = st.session_state.get("subject_input", "")
 
-            if st.session_state.get("analysis_error"):
-                st.error(st.session_state["analysis_error"])
+            purpose = st.text_area(
+                "Purpose / Situation *",
+                key="purpose_input",
+                height=120,
+                placeholder=(
+                    "Describe why you are writing this message. e.g., Ask my professor for a "
+                    "two-day extension on the AI project report due to a family emergency."
+                ),
+            )
 
-        generation_type = st.selectbox(
-            "Generation Type",
-            options=GENERATION_TYPES,
-            key="generation_type",
-            help="Choose the format of your email or message.",
-        )
-        tone = st.selectbox(
-            "Tone",
-            options=TONE_OPTIONS,
-            key="tone",
-            help="Select the writing style and attitude.",
-        )
-        length = st.radio(
-            "Length",
-            options=LENGTH_OPTIONS,
-            key="length",
-            horizontal=True,
-        )
+            important_points = st.text_area(
+                "Important Points to Include (optional)",
+                key="important_points_input",
+                height=86,
+                placeholder=(
+                    "Key facts or details to include, e.g., Completed 80% of the work; can submit by Friday."
+                ),
+            )
 
-        if settings_mode == MODE_AUTO:
-            if st.session_state.get("analysis_explanation"):
-                st.info(st.session_state["analysis_explanation"], icon="🤖")
+            tone = st.radio(
+                "Tone",
+                options=TONE_OPTIONS,
+                key="tone",
+                horizontal=True,
+                help="Select the writing style and attitude.",
+            )
+
+            length = st.radio(
+                "Length",
+                options=LENGTH_OPTIONS,
+                key="length",
+                horizontal=True,
+            )
+
+            if settings_mode == MODE_AUTO and st.session_state.get("analysis_explanation"):
+                explanation_html = st.session_state["analysis_explanation"].replace("<", "&lt;").replace(">", "&gt;")
+                st.markdown(
+                    f'<div class="ai-reason-box"><strong>🤖 AI Detection:</strong> {explanation_html}</div>',
+                    unsafe_allow_html=True,
+                )
                 analyzed_sig = st.session_state.get("analyzed_signature")
                 analyzed_vals = st.session_state.get("analyzed_settings")
-                if analyzed_sig is not None and sidebar_signature != analyzed_sig:
+                if analyzed_sig is not None and current_state_signature != analyzed_sig:
                     st.warning(
-                        "Message details changed since last analysis. Click **Re-analyse Message** "
-                        "or **Generate Message** to refresh AI suggestions.",
+                        "Inputs changed since last analysis. Click **Re-analyse Message** or **Generate with AI** to refresh.",
                         icon="📝",
                     )
                 elif analyzed_vals and (generation_type, tone, length) != analyzed_vals:
-                    st.caption("✏️ Customised from AI suggestion — your edits will be used.")
-            else:
-                st.caption(
-                    "Click **Analyse My Message** to preview AI-detected settings, "
-                    "or click **Generate Message** directly."
-                )
+                    st.caption("✏️ Customised from AI suggestion — your selection will be used.")
 
-        st.divider()
-        st.subheader("Quick Guide")
-        if settings_mode == MODE_AUTO:
+            generate_clicked = st.button(
+                "✨ Generate with AI",
+                key="generate_btn",
+                type="primary",
+                use_container_width=True,
+            )
+
+            current_signature = build_input_signature(
+                purpose=purpose,
+                recipient=recipient,
+                subject=subject,
+                important_points=important_points,
+            )
+
+            current_params = {
+                "generation_type": generation_type,
+                "tone": tone,
+                "length": length,
+                "recipient": recipient,
+                "subject": subject,
+                "purpose": purpose,
+                "important_points": important_points,
+            }
+
+            if generate_clicked:
+                if not purpose.strip():
+                    st.warning("Please enter the **Purpose / Situation** before generating.")
+                else:
+                    gen_params, needs_rerun, analysis_err = resolve_params_with_auto_detect(
+                        base_params=current_params,
+                        settings_mode=settings_mode,
+                        current_signature=current_signature,
+                    )
+
+                    if analysis_err:
+                        st.session_state["last_error"] = analysis_err
+                    elif gen_params is not None:
+                        with st.spinner("Crafting your message with Gemini..."):
+                            result_text, error_msg = generate_message(gen_params)
+
+                        if error_msg:
+                            st.session_state["last_error"] = error_msg
+                        else:
+                            st.session_state["last_error"] = None
+                            st.session_state["last_params"] = gen_params
+                            st.session_state["generated_text"] = result_text
+                            # Safe to update output_editor here because the widget is in output_col.
+                            st.session_state["output_editor"] = result_text
+
+                    if needs_rerun:
+                        st.rerun()
+
+    # Right Panel: Output Writing Canvas Card
+    with output_col:
+        with st.container(border=True, key="output_card"):
             st.markdown(
-                "1. Enter your **Purpose / Situation** and optional details.\n"
-                "2. Click **Analyse My Message** (or **Generate Message** directly).\n"
-                "3. Fine-tune any detected setting if needed, then copy or regenerate."
+                """
+                <div class="panel-header">
+                    <h2 class="panel-title">Writing Canvas</h2>
+                    <span class="panel-kicker">Step 2 · Refine &amp; Copy</span>
+                </div>
+                <p class="panel-desc">Edit the generated draft directly, copy it, or regenerate a fresh take.</p>
+                """,
+                unsafe_allow_html=True,
             )
-        else:
-            st.markdown(
-                "1. Pick the **Generation Type**, **Tone**, and **Length**.\n"
-                "2. Describe your **Purpose / Situation**.\n"
-                "3. Click **Generate Message**, then edit or copy your draft."
-            )
 
-        # Show configuration status without ever revealing the API key
-        api_key, model_name = get_gemini_config()
-        st.divider()
-        st.caption(f"Model: `{model_name}`")
-        if is_api_key_configured(api_key):
-            st.success("API key configured securely.", icon="🔒")
-        else:
-            st.warning("API key not configured (`.env` or Secrets).", icon="⚠️")
-
-    # Main two-column responsive layout
-    input_col, output_col = st.columns([1, 1.15], gap="large")
-
-    # Left column: User inputs
-    with input_col:
-        st.subheader("📝 Message Details")
-
-        recipient = st.text_input(
-            "Recipient (optional)",
-            key="recipient_input",
-            placeholder="e.g., Prof. Mehta, Hiring Manager, Alex",
-        )
-
-        # In Auto Detect mode, always allow entering Subject so AI can consider it;
-        # in Manual mode, show Subject specifically for email formats.
-        subject = ""
-        if settings_mode == MODE_AUTO or generation_type in EMAIL_TYPES:
-            subject = st.text_input(
-                "Subject (optional, for emails)",
-                key="subject_input",
-                placeholder="e.g., Request for Assignment Deadline Extension",
-            )
-        else:
-            subject = st.session_state.get("subject_input", "")
-
-        purpose = st.text_area(
-            "Purpose / Situation *",
-            key="purpose_input",
-            height=130,
-            placeholder=(
-                "Describe why you are writing this message. "
-                "e.g., Ask my professor for a two-day extension on the AI project report "
-                "because I had a family emergency."
-            ),
-        )
-
-        important_points = st.text_area(
-            "Important Points to Include (optional)",
-            key="important_points_input",
-            height=100,
-            placeholder=(
-                "Add any key details, facts, or points you want mentioned. "
-                "e.g., I have completed 80% of the implementation and can submit by Friday."
-            ),
-        )
-
-        generate_clicked = st.button(
-            "✨ Generate Message",
-            type="primary",
-            use_container_width=True,
-        )
-
-        current_signature = build_input_signature(
-            purpose=purpose,
-            recipient=recipient,
-            subject=subject,
-            important_points=important_points,
-        )
-
-        current_params = {
-            "generation_type": generation_type,
-            "tone": tone,
-            "length": length,
-            "recipient": recipient,
-            "subject": subject,
-            "purpose": purpose,
-            "important_points": important_points,
-        }
-
-        if generate_clicked:
-            if not purpose.strip():
-                st.warning("Please enter the **Purpose / Situation** before generating.")
-            else:
-                gen_params, needs_rerun, analysis_err = resolve_params_with_auto_detect(
-                    base_params=current_params,
-                    settings_mode=settings_mode,
-                    current_signature=current_signature,
+            # Handle deferred Regenerate action BEFORE rendering the text_area widget
+            if st.session_state.pop("regenerate_requested", False):
+                regen_base = (
+                    current_params
+                    if purpose.strip()
+                    else st.session_state.get("last_params")
                 )
+                regen_params = None
+                needs_rerun = False
+                analysis_err = None
+
+                if regen_base is not None:
+                    regen_params, needs_rerun, analysis_err = resolve_params_with_auto_detect(
+                        base_params=regen_base,
+                        settings_mode=settings_mode,
+                        current_signature=current_signature,
+                    )
 
                 if analysis_err:
                     st.session_state["last_error"] = analysis_err
-                elif gen_params is not None:
-                    with st.spinner("Drafting your message..."):
-                        result_text, error_msg = generate_message(gen_params)
+                elif regen_params:
+                    with st.spinner("Regenerating a fresh version..."):
+                        result_text, error_msg = generate_message(regen_params)
 
                     if error_msg:
                         st.session_state["last_error"] = error_msg
                     else:
                         st.session_state["last_error"] = None
-                        st.session_state["last_params"] = gen_params
+                        st.session_state["last_params"] = regen_params
                         st.session_state["generated_text"] = result_text
-                        # Safe to update output_editor here because the widget is in output_col.
                         st.session_state["output_editor"] = result_text
 
                 if needs_rerun:
                     st.rerun()
 
-    # Right column: Generated output, editor, Copy and Regenerate actions
-    with output_col:
-        st.subheader("📄 Generated Output")
+            if st.session_state.get("last_error"):
+                st.error(st.session_state["last_error"])
 
-        # Handle deferred Regenerate action BEFORE rendering the text_area widget
-        if st.session_state.pop("regenerate_requested", False):
-            regen_base = (
-                current_params
-                if purpose.strip()
-                else st.session_state.get("last_params")
-            )
-            regen_params = None
-            needs_rerun = False
-            analysis_err = None
-
-            if regen_base is not None:
-                regen_params, needs_rerun, analysis_err = resolve_params_with_auto_detect(
-                    base_params=regen_base,
-                    settings_mode=settings_mode,
-                    current_signature=current_signature,
+            if st.session_state.get("generated_text") and st.session_state.get("last_params"):
+                used_params = st.session_state["last_params"]
+                st.markdown(
+                    f"""
+                    <div class="meta-bar">
+                        <span class="meta-chip meta-chip-accent">{used_params['generation_type']}</span>
+                        <span class="meta-chip">Tone: {used_params['tone']}</span>
+                        <span class="meta-chip">Length: {used_params['length']}</span>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
                 )
-
-            if analysis_err:
-                st.session_state["last_error"] = analysis_err
-            elif regen_params:
-                with st.spinner("Regenerating a fresh version..."):
-                    result_text, error_msg = generate_message(regen_params)
-
-                if error_msg:
-                    st.session_state["last_error"] = error_msg
-                else:
-                    st.session_state["last_error"] = None
-                    st.session_state["last_params"] = regen_params
-                    st.session_state["generated_text"] = result_text
-                    st.session_state["output_editor"] = result_text
-
-            if needs_rerun:
-                st.rerun()
-
-        if st.session_state.get("last_error"):
-            st.error(st.session_state["last_error"])
-
-        if st.session_state.get("generated_text") and st.session_state.get("last_params"):
-            used_params = st.session_state["last_params"]
-            st.caption(
-                "Generated with: "
-                + format_output_metadata(
+                st.caption(
+                    "Generated with: "
+                    + format_output_metadata(
+                        used_params["generation_type"],
+                        used_params["tone"],
+                        used_params["length"],
+                    )
+                )
+                if (generation_type, tone, length) != (
                     used_params["generation_type"],
                     used_params["tone"],
                     used_params["length"],
+                ):
+                    st.caption(
+                        "Selection updated to "
+                        + format_output_metadata(generation_type, tone, length)
+                        + " — click **Generate with AI** or **Regenerate** to apply."
+                    )
+
+                edited_text = st.text_area(
+                    "Editable Output",
+                    key="output_editor",
+                    height=340,
+                    label_visibility="collapsed",
                 )
-            )
-            if (generation_type, tone, length) != (
-                used_params["generation_type"],
-                used_params["tone"],
-                used_params["length"],
-            ):
-                st.caption(
-                    "Sidebar settings updated to: "
-                    + format_output_metadata(generation_type, tone, length)
-                    + " — click **Generate Message** or **Regenerate** to apply."
+
+                copy_col, regen_col = st.columns(2, gap="small")
+                with copy_col:
+                    render_copy_button(edited_text)
+                with regen_col:
+                    if st.button("🔄 Regenerate", key="regen_btn", use_container_width=True):
+                        st.session_state["regenerate_requested"] = True
+                        st.rerun()
+
+                word_count = len(edited_text.split()) if edited_text.strip() else 0
+                st.markdown(
+                    f"""
+                    <div class="count-bar">
+                        <span>Ready to review and copy</span>
+                        <span>Words: <strong>{word_count}</strong> &nbsp;·&nbsp; Characters: <strong>{len(edited_text)}</strong></span>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+            else:
+                st.markdown(
+                    f"""
+                    <div class="meta-bar">
+                        <span class="meta-chip meta-chip-accent">{generation_type}</span>
+                        <span class="meta-chip">Tone: {tone}</span>
+                        <span class="meta-chip">Length: {length}</span>
+                    </div>
+                    <div class="empty-canvas">
+                        <div class="empty-canvas-icon">✦</div>
+                        <p class="empty-canvas-title">Your AI writing canvas is ready</p>
+                        <p class="empty-canvas-sub">
+                            Describe your purpose on the left and click <strong>Generate with AI</strong>
+                            to craft an editable, ready-to-send draft here.
+                        </p>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
                 )
 
-            # Editable text area bound to session_state["output_editor"]
-            edited_text = st.text_area(
-                "Edit your generated message below if needed:",
-                key="output_editor",
-                height=310,
-            )
-
-            # Action buttons row: Copy and Regenerate
-            copy_col, regen_col = st.columns(2)
-            with copy_col:
-                render_copy_button(edited_text)
-            with regen_col:
-                if st.button("🔄 Regenerate", use_container_width=True):
-                    st.session_state["regenerate_requested"] = True
-                    st.rerun()
-
-            word_count = len(edited_text.split()) if edited_text.strip() else 0
-            st.caption(f"Words: {word_count} | Characters: {len(edited_text)}")
-        else:
-            st.caption(
-                "Selected settings: "
-                + format_output_metadata(generation_type, tone, length)
-            )
-            st.info(
-                "Fill in the details on the left and click **Generate Message** "
-                "to create your email or message."
-            )
+    render_footer(api_configured, model_name)
 
 
 if __name__ == "__main__":
